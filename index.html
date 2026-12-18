@@ -1,5 +1,7 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,11 +10,407 @@
 
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <h1>CareerTrack</h1>
-    <p>Manage your job search effectively.</p>
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <h2>CareerTrack</h2>
+            <p>Job Application Tracker</p>
+        </div>
+
+        <nav class="navigation">
+
+            <a href="#dashboard" class="nav-link active">
+                Dashboard
+            </a>
+
+            <a href="#applications" class="nav-link">
+                Applications
+            </a>
+
+            <a href="#interviews" class="nav-link">
+                Interviews
+            </a>
+
+            <a href="#analytics" class="nav-link">
+                Analytics
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>CareerTrack &copy; 2026</p>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+        <!-- Dashboard Header -->
+
+        <header class="dashboard-header" id="dashboard">
+
+            <div>
+                <h1>Dashboard</h1>
+                <p>Track and manage your job applications.</p>
+            </div>
+
+            <button type="button"
+                    class="primary-btn"
+                    id="add-application-btn">
+                + Add Application
+            </button>
+
+        </header>
+
+
+        <!-- Summary Cards -->
+
+        <section class="summary-grid">
+
+            <article class="summary-card total-card">
+
+                <p>Total Applications</p>
+                <h2 id="total-applications">0</h2>
+
+            </article>
+
+            <article class="summary-card applied-card">
+
+                <p>Applied</p>
+                <h2 id="applied-count">0</h2>
+
+            </article>
+
+            <article class="summary-card interview-card">
+
+                <p>Interviews</p>
+                <h2 id="interview-count">0</h2>
+
+            </article>
+
+            <article class="summary-card offer-card">
+
+                <p>Offers</p>
+                <h2 id="offer-count">0</h2>
+
+            </article>
+
+            <article class="summary-card rejected-card">
+
+                <p>Rejected</p>
+                <h2 id="rejected-count">0</h2>
+
+            </article>
+
+        </section>
+
+
+        <!-- Job Applications -->
+
+        <section class="panel applications-section"
+                 id="applications">
+
+            <div class="section-header">
+
+                <div>
+                    <h2>Job Applications</h2>
+                    <p>Manage your submitted applications.</p>
+                </div>
+
+            </div>
+
+
+            <!-- Search and Filters -->
+
+            <div class="filter-bar">
+
+                <input type="search"
+                       id="search-input"
+                       placeholder="Search company or position..."
+                       aria-label="Search applications">
+
+                <select id="status-filter"
+                        aria-label="Filter by status">
+
+                    <option value="all">All Statuses</option>
+                    <option value="Applied">Applied</option>
+                    <option value="Under Review">Under Review</option>
+                    <option value="Interview">Interview</option>
+                    <option value="Offer">Offer</option>
+                    <option value="Rejected">Rejected</option>
+
+                </select>
+
+                <select id="sort-filter"
+                        aria-label="Sort applications">
+
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="company">Company Name</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Application Table -->
+
+            <div class="table-container">
+
+                <table class="application-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Company</th>
+                            <th>Position</th>
+                            <th>Job Type</th>
+                            <th>Applied Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="application-list">
+
+                        <tr>
+                            <td colspan="6" class="empty-state">
+                                No job applications added yet.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- Analytics and Interviews -->
+
+        <section class="dashboard-grid">
+
+            <!-- Application Analytics -->
+
+            <article class="panel" id="analytics">
+
+                <div class="section-header">
+                    <h2>Application Analytics</h2>
+                </div>
+
+                <div class="chart-container">
+
+                    <canvas id="application-chart"
+                            aria-label="Application status breakdown"
+                            role="img">
+                    </canvas>
+
+                </div>
+
+            </article>
+
+
+            <!-- Upcoming Interviews -->
+
+            <article class="panel" id="interviews">
+
+                <div class="section-header">
+                    <h2>Upcoming Interviews</h2>
+                </div>
+
+                <div id="interview-list">
+
+                    <p class="empty-state">
+                        No upcoming interviews.
+                    </p>
+
+                </div>
+
+            </article>
+
+        </section>
+
+    </main>
+
+
+    <!-- Add / Edit Application Modal -->
+
+    <dialog id="application-modal"
+            class="modal"
+            aria-labelledby="modal-title">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h2 id="modal-title">Add Application</h2>
+
+                <button type="button"
+                        id="close-modal-btn"
+                        class="close-btn"
+                        aria-label="Close form">
+                    &times;
+                </button>
+
+            </div>
+
+
+            <form id="application-form">
+
+                <!-- Company Name -->
+
+                <div class="form-group">
+
+                    <label for="company">Company Name</label>
+
+                    <input type="text"
+                           id="company"
+                           placeholder="Enter company name"
+                           required>
+
+                </div>
+
+
+                <!-- Position -->
+
+                <div class="form-group">
+
+                    <label for="position">Job Position</label>
+
+                    <input type="text"
+                           id="position"
+                           placeholder="Enter job position"
+                           required>
+
+                </div>
+
+
+                <!-- Job Type -->
+
+                <div class="form-group">
+
+                    <label for="job-type">Job Type</label>
+
+                    <select id="job-type" required>
+
+                        <option value="Internship">Internship</option>
+                        <option value="Full-time">Full-time</option>
+                        <option value="Part-time">Part-time</option>
+                        <option value="Contract">Contract</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Application Date -->
+
+                <div class="form-group">
+
+                    <label for="applied-date">Applied Date</label>
+
+                    <input type="date"
+                           id="applied-date"
+                           required>
+
+                </div>
+
+
+                <!-- Application Status -->
+
+                <div class="form-group">
+
+                    <label for="status">Application Status</label>
+
+                    <select id="status" required>
+
+                        <option value="Applied">Applied</option>
+                        <option value="Under Review">Under Review</option>
+                        <option value="Interview">Interview</option>
+                        <option value="Offer">Offer</option>
+                        <option value="Rejected">Rejected</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Job Advertisement URL -->
+
+                <div class="form-group">
+
+                    <label for="job-url">Job Advertisement URL</label>
+
+                    <input type="url"
+                           id="job-url"
+                           placeholder="https://example.com/job">
+
+                </div>
+
+
+                <!-- Interview Date -->
+
+                <div class="form-group">
+
+                    <label for="interview-date">Interview Date</label>
+
+                    <input type="date"
+                           id="interview-date">
+
+                </div>
+
+
+                <!-- Additional Notes -->
+
+                <div class="form-group">
+
+                    <label for="notes">Notes</label>
+
+                    <textarea id="notes"
+                              rows="4"
+                              placeholder="Add additional notes..."></textarea>
+
+                </div>
+
+
+                <!-- Form Buttons -->
+
+                <div class="modal-actions">
+
+                    <button type="button"
+                            id="cancel-btn"
+                            class="secondary-btn">
+                        Cancel
+                    </button>
+
+                    <button type="submit"
+                            id="save-btn"
+                            class="primary-btn">
+                        Save Application
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </dialog>
+
 
     <script src="script.js"></script>
+
 </body>
+
 </html>
